@@ -9,7 +9,7 @@ import "github.com/will-wow/typed-htmx-go/htmx"
 //
 // # Install
 //
-//	<script src="https://unpkg.com/htmx.org@2.0.7/dist/ext/alpine-morph.js"></script>
+//	<script src="https://unpkg.com/htmx-ext-alpine-morph@2.0.2/dist/alpine-morph.min.js"></script>
 //
 // Extension: [alpine-morph]
 //

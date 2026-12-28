@@ -12,7 +12,7 @@ import (
 //
 // # Install
 //
-//	<script src="https://unpkg.com/htmx.org@2.0.7/dist/ext/class-tools.js"></script>
+//	<script src="https://unpkg.com/htmx-ext-class-tools@2.0.3/dist/class-tools.min.js"></script>
 //
 // Extension: [class-tools]
 //
