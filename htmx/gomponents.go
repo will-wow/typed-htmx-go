@@ -5,7 +5,7 @@ import (
 	"strings"
 	"text/template"
 
-	g "github.com/maragudk/gomponents"
+	g "maragu.dev/gomponents"
 )
 
 func NewGomponents() HX[GomponentsAttrs] {

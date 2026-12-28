@@ -1,5 +1,17 @@
+version: "2"
+
 linters:
   # Enable specific linters
-  # https://golangci-lint.run/usage/linters/#enabled-by-default
+  # https://golangci-lint.run/docs/linters/
   enable:
-    - exhaustruct
+    - exhaustruct_v5
+  settings:
+    staticcheck:
+      dot-import-whitelist:
+        - maragu.dev/gomponents/html
+  exclusions:
+    presets:
+      - std-error-handling
+
+issues:
+  max-same-issues: 0

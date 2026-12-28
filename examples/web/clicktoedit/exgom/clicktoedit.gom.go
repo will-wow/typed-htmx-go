@@ -3,8 +3,8 @@ package exgom
 import (
 	"embed"
 
-	g "github.com/maragudk/gomponents"
-	. "github.com/maragudk/gomponents/html"
+	g "maragu.dev/gomponents"
+	. "maragu.dev/gomponents/html"
 
 	"github.com/will-wow/typed-htmx-go/htmx"
 	"github.com/will-wow/typed-htmx-go/htmx/swap"
@@ -92,7 +92,7 @@ func ViewForm(form *form.Form) g.Node {
 
 func EditForm(form *form.Form) g.Node {
 	//ex:start:EditForm
-	return FormEl(
+	return Form(
 		Method("POST"),
 		Action("/examples/gomponents/click-to-edit/edit/"),
 		hx.Post("/examples/gomponents/click-to-edit/edit/"),

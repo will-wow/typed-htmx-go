@@ -4,9 +4,9 @@ import (
 	"embed"
 	"time"
 
-	. "github.com/maragudk/gomponents/html"
+	. "maragu.dev/gomponents/html"
 
-	g "github.com/maragudk/gomponents"
+	g "maragu.dev/gomponents"
 
 	"github.com/will-wow/typed-htmx-go/htmx/ext/classtools"
 
