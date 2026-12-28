@@ -27,7 +27,6 @@ func ExampleHX_Config() {
 		AllowScriptTags(true).
 		InlineScriptNonce("nonce").
 		AttributesToSettle([]string{"foo"}).
-		UseTemplateFragments(false).
 		WSReconnectDelay("full-jitter").
 		WSBinaryType("blob").
 		DisableSelector("[hx-disable], [data-hx-disable]").
@@ -46,7 +45,7 @@ func ExampleHX_Config() {
 
 	fmt.Println(config)
 
-	// output: content='{"addedClass":"htmx-added","allowEval":true,"allowScriptTags":true,"attributesToSettle":["foo"],"defaultFocusScroll":false,"defaultSettleDelay":20,"defaultSwapDelay":0,"defaultSwapStyle":"innerHTML","disableSelector":"[hx-disable], [data-hx-disable]","getCacheBusterParam":false,"globalViewTransitions":false,"historyCacheSize":10,"historyEnabled":true,"ignoreTitle":false,"includeIndicatorStyles":true,"indicatorClass":"htmx-indicator","inlineScriptNonce":"nonce","methodsThatUseUrlParams":["get"],"refreshOnHistoryMiss":false,"requestClass":"htmx-request","scrollBehavior":"smooth","scrollIntoViewOnBoost":true,"selfRequestsOnly":false,"settlingClass":"htmx-settling","swappingClass":"htmx-swapping","timeout":1000,"triggerSpecsCache":"cacheObject","useTemplateFragments":false,"withCredentials":false,"wsBinaryType":"blob","wsReconnectDelay":"full-jitter"}'
+	// output: content='{"addedClass":"htmx-added","allowEval":true,"allowScriptTags":true,"attributesToSettle":["foo"],"defaultFocusScroll":false,"defaultSettleDelay":20,"defaultSwapDelay":0,"defaultSwapStyle":"innerHTML","disableSelector":"[hx-disable], [data-hx-disable]","getCacheBusterParam":false,"globalViewTransitions":false,"historyCacheSize":10,"historyEnabled":true,"ignoreTitle":false,"includeIndicatorStyles":true,"indicatorClass":"htmx-indicator","inlineScriptNonce":"nonce","methodsThatUseUrlParams":["get"],"refreshOnHistoryMiss":false,"requestClass":"htmx-request","scrollBehavior":"smooth","scrollIntoViewOnBoost":true,"selfRequestsOnly":false,"settlingClass":"htmx-settling","swappingClass":"htmx-swapping","timeout":1000,"triggerSpecsCache":"cacheObject","withCredentials":false,"wsBinaryType":"blob","wsReconnectDelay":"full-jitter"}'
 }
 
 func ExampleHX_Config_v2() {
@@ -78,4 +77,13 @@ func ExampleHX_Config_responseHandling() {
 	fmt.Println(config)
 
 	// output: content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true,"target":"#errors","swapOverride":"outerHTML"},{"code":"[45]..","swap":false,"error":true}]}'
+}
+
+func ExampleHX_Config_v1() {
+	//nolint:staticcheck // Only works in htmx 1.x.
+	config := hx.Config(hxconfig.New().UseTemplateFragments(true))
+
+	fmt.Println(config)
+
+	// output: content='{"useTemplateFragments":true}'
 }

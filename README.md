@@ -116,7 +116,7 @@ These are mostly ported from the [HTMX examples](https://htmx.org/examples/), bu
 
 ## HTMX Version
 
-`typed-htmx-go` strives to keep up with HTMX releases. It supports HTMX 2.x (currently `v2.0.11`), and still works with 1.x (`v1.9.12`). Options that only exist in one major version say so in their Godoc comments.
+`typed-htmx-go` strives to keep up with HTMX releases. It supports HTMX 2.x (currently `v2.0.11`), and still works with 1.x (`v1.9.12`). Options that need 2.x say so in their Godoc comments, and options that only work in 1.x are marked as deprecated.
 
 HTMX 2.x extensions are published as separate `htmx-ext-*` packages, which is what the install snippets in the docs use. On HTMX 1.x, load the bundled version instead:
 

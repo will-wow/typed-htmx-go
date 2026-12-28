@@ -27,7 +27,6 @@ const (
 	HistoryRestore        Event = "htmx:history-restore"               // triggered when htmx handles a history restoration action
 	BeforeHistorySave     Event = "htmx:before-history-save"           // triggered before content is saved to the history cache
 	Load                  Event = "htmx:load"                          // triggered when new content is added to the DOM
-	NoSSESourceError      Event = "htmx:no-sse-source-error"           // triggered when an element refers to a SSE event in its trigger, but no parent SSE source has been defined
 	OnLoadError           Event = "htmx:on-load-error"                 // triggered when an exception occurs during the onLoad handling in htmx
 	OOBAfterSwap          Event = "htmx:oob-after-swap"                // triggered after an out of band element as been swapped in
 	OOBBeforeSwap         Event = "htmx:oob-before-swap"               // triggered before an out of band element swap is done, allows you to configure the swap
@@ -51,4 +50,9 @@ const (
 	XHRLoadEnd            Event = "htmx:xhr:loadend"                   // triggered when an ajax request ends
 	XHRLoadStart          Event = "htmx:xhr:loadstart"                 // triggered when an ajax request starts
 	XHRProgress           Event = "htmx:xhr:progress"                  // triggered periodically during an ajax request that supports progress events
+
+	// NoSSESourceError is triggered when an element refers to a SSE event in its trigger, but no parent SSE source has been defined.
+	//
+	// Deprecated: htmx 1.x only. htmx 2.x never triggers this event.
+	NoSSESourceError Event = "htmx:no-ssesource-error"
 )
