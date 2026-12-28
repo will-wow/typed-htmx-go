@@ -1,8 +1,0 @@
-{
-  "routes": [{ "src": "/(.*)", "dest": "/api" }],
-  "functions": {
-    "api/index.go": {
-      "maxDuration": 10
-    }
-  }
-}
