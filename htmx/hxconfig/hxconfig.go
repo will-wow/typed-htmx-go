@@ -122,7 +122,9 @@ func (b *Builder) AttributesToSettle(value []string) *Builder {
 	return b
 }
 
-// defaults to false, HTML template tags for parsing content from the server (not IE11 compatible!). Removed in htmx 2.0, which always uses template tags.
+// UseTemplateFragments defaults to false, HTML template tags for parsing content from the server (not IE11 compatible!)
+//
+// Deprecated: htmx 1.x only. htmx 2.x ignores this option and always uses template tags.
 func (b *Builder) UseTemplateFragments(value bool) *Builder {
 	b.config["useTemplateFragments"] = value
 	return b
