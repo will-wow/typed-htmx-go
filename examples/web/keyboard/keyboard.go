@@ -3,6 +3,7 @@ package keyboard
 import (
 	"net/http"
 
+	"github.com/will-wow/typed-htmx-go/examples/web/keyboard/exgom"
 	"github.com/will-wow/typed-htmx-go/examples/web/keyboard/extempl"
 )
 
@@ -22,8 +23,11 @@ func NewHandler(gom bool) http.Handler {
 }
 
 func (ex *example) demo(w http.ResponseWriter, r *http.Request) {
-	component := extempl.Page()
-	_ = component.Render(r.Context(), w)
+	if ex.gom {
+		_ = exgom.Page().Render(w)
+	} else {
+		_ = extempl.Page().Render(r.Context(), w)
+	}
 }
 
 func (ex *example) doIt(w http.ResponseWriter, r *http.Request) {

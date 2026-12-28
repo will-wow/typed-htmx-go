@@ -34,7 +34,7 @@ func Page() g.Node {
 		Pre(
 			Code(
 				Class("language-go"),
-				g.Text(ex.PrintOrErr("keyboard.gom", "demo")),
+				g.Text(ex.PrintOrErr("keyboard.gom.go", "demo")),
 			),
 		),
 		P(
@@ -68,6 +68,8 @@ func demo() g.Node {
 				From("body").
 				When("altKey&&shiftKey&&key=='D'"),
 		),
+		hx.Post("/examples/gomponents/keyboard/doit/"),
+		g.Text("Do It! (alt-shift-D)"),
 	)
 	//ex:end:demo
 }
