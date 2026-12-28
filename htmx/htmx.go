@@ -1,9 +1,9 @@
 // package base provides Go functions for building HTMX attributes.
 // These should usually be used through a proxy like templ/hx or gomponents/hx.
 //
-// See [typed-htmx-go.vercel.app] for example usage.
+// See [thxgo.willwow.dev] for example usage.
 //
-// [typed-htmx-go.vercel.app]: https://typed-htmx-go.vercel.app/
+// [thxgo.willwow.dev]: https://thxgo.willwow.dev/
 package htmx
 
 import (

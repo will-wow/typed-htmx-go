@@ -106,7 +106,11 @@ See [htmx/ext](./htmx/ext) for a full list of extensions.
 
 ## Examples
 
-Usage examples are in [examples](./examples) (hosted at [typed-htmx-go.vercel.app](https://typed-htmx-go.vercel.app/))
+Usage examples are in [examples](./examples) (hosted at [thxgo.willwow.dev](https://thxgo.willwow.dev/)). To run them locally at <http://localhost:8080>:
+
+```bash
+docker run --rm -p 8080:8080 willwow/thxgo
+```
 
 These are mostly ported from the [HTMX examples](https://htmx.org/examples/), but include a Templ and Gomponents implementation, and working server code to borrow from.
 
