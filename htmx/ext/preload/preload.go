@@ -10,7 +10,7 @@ import (
 //
 // # Install
 //
-//	<script src="https://unpkg.com/htmx.org@2.0.7/dist/ext/preload.js"></script>
+//	<script src="https://unpkg.com/htmx-ext-preload@2.1.2/dist/preload.min.js"></script>
 //
 // Extension: [preload]
 //

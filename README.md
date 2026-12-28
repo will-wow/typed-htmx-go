@@ -67,7 +67,7 @@ templ search() {
 
 ## Extensions
 
-htmx includes a set of extensions out of the box that address common developer needs. These extensions are tested against htmx in each distribution.
+htmx has a set of extensions that address common developer needs. In HTMX 2.x each is its own `htmx-ext-*` package; in 1.x they are bundled with htmx.
 
 While you can always use any extension by adding standard HTML attributes, `typed-htmx-go` has typed support for some extensions.
 
@@ -81,7 +81,7 @@ These extensions each have their own package, and expose function that take a co
 var hx = htmx.NewTempl()
 
 <head>
-	<script src="https://unpkg.com/htmx.org@2.0.7/dist/ext/class-tools.js"></script>
+	<script src="https://unpkg.com/htmx-ext-class-tools@2.0.3/dist/class-tools.min.js"></script>
 </head>
 ...
 <div { hx.Ext(classtools.Extension)... }>
@@ -116,7 +116,13 @@ These are mostly ported from the [HTMX examples](https://htmx.org/examples/), bu
 
 ## HTMX Version
 
-`typed-htmx-go` strives to keep up with HTMX releases. It currently supports HTMX `v2.0.7`.
+`typed-htmx-go` strives to keep up with HTMX releases. It supports HTMX 2.x (currently `v2.0.11`), and still works with 1.x (`v1.9.12`). Options that only exist in one major version say so in their Godoc comments.
+
+HTMX 2.x extensions are published as separate `htmx-ext-*` packages, which is what the install snippets in the docs use. On HTMX 1.x, load the bundled version instead:
+
+```html
+<script src="https://unpkg.com/htmx.org@1.9.12/dist/ext/class-tools.js"></script>
+```
 
 ## Goals
 

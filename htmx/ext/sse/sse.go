@@ -13,11 +13,11 @@ import (
 //
 // # Install
 //
-//	<script src="https://unpkg.com/htmx.org@2.0.7/dist/ext/sse.js"></script>
+//	<script src="https://unpkg.com/htmx-ext-sse@2.2.4/dist/sse.min.js"></script>
 //
 // Extension: [server-sent-events]
 //
-// [server-sent-events]: https://htmx.org/extensions/server-sent-events/
+// [server-sent-events]: https://htmx.org/extensions/sse/
 //
 // [EventSource]: https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events
 const Extension htmx.Extension = "sse"

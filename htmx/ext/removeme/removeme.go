@@ -11,7 +11,7 @@ import (
 //
 // # Install
 //
-//	<script src="https://unpkg.com/htmx.org@2.0.7/dist/ext/remove-me.js"></script>
+//	<script src="https://unpkg.com/htmx-ext-remove-me@2.0.2/dist/remove-me.min.js"></script>
 //
 // Extension: [remove-me]
 //

@@ -13,7 +13,7 @@ import (
 //
 // # Install
 //
-//	<script src="https://unpkg.com/htmx.org@2.0.7/dist/ext/response-targets.js"></script>
+//	<script src="https://unpkg.com/htmx-ext-response-targets@2.0.4/dist/response-targets.min.js"></script>
 //
 // Extension: [response-targets]
 //

@@ -7,7 +7,7 @@ import "github.com/will-wow/typed-htmx-go/htmx"
 //
 // # Install
 //
-//	<script src="https://unpkg.com/htmx.org@2.0.7/dist/ext/event-header.js"></script>
+//	<script src="https://unpkg.com/htmx-ext-event-header@2.0.2/dist/event-header.min.js"></script>
 //
 // # Usage
 //

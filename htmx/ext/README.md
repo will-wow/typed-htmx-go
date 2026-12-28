@@ -1,6 +1,6 @@
 # HTMX Extensions
 
-htmx includes a set of extensions out of the box that address common developer needs. These extensions are tested against htmx in each distribution.
+htmx has a set of extensions that address common developer needs. In HTMX 2.x each is its own `htmx-ext-*` package; in 1.x they are bundled with htmx.
 
 While you can always use any extension by adding standard HTML attributes, `typed-htmx-go` has typed support for some extensions.
 
