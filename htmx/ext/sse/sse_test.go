@@ -38,3 +38,9 @@ func ExampleTrigger() {
 	fmt.Println(attr)
 	// Output: hx-trigger='sse:event'
 }
+
+func ExampleClose() {
+	attr := sse.Close(hx, "done")
+	fmt.Println(attr)
+	// Output: sse-close='done'
+}

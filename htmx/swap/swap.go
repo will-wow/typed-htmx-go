@@ -52,6 +52,7 @@ type Strategy string
 const (
 	InnerHTML   Strategy = "innerHTML"   // Replace the inner html of the target element
 	OuterHTML   Strategy = "outerHTML"   // Replace the entire target element with the response
+	TextContent Strategy = "textContent" // Replace the text content of the target element, without parsing the response as HTML. Added in htmx 2.0.
 	BeforeBegin Strategy = "beforebegin" // Insert the response before the target element
 	AfterBegin  Strategy = "afterbegin"  // Insert the response before the first child of the target element
 	BeforeEnd   Strategy = "beforeend"   // Insert the response after the last child of the target element

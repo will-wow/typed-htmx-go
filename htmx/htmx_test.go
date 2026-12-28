@@ -403,3 +403,33 @@ func ExampleHX_Unset() {
 	fmt.Println(hx.Unset(htmx.Boost))
 	// Output: hx-boost='unset'
 }
+
+func ExampleHX_Inherit() {
+	fmt.Println(hx.Inherit(htmx.Select, htmx.Target))
+	// Output: hx-inherit='hx-select hx-target'
+}
+
+func ExampleHX_InheritAll() {
+	fmt.Println(hx.InheritAll())
+	// Output: hx-inherit='*'
+}
+
+func ExampleHX_Include_inherit() {
+	fmt.Println(hx.Include(htmx.IncludeInherit + ", #example"))
+	// Output: hx-include='inherit, #example'
+}
+
+func ExampleHX_Indicator_inherit() {
+	fmt.Println(hx.Indicator(htmx.IndicatorInherit + ", #example"))
+	// Output: hx-indicator='inherit, #example'
+}
+
+func ExampleHX_DisabledElt_inherit() {
+	fmt.Println(hx.DisabledElt(htmx.DisabledEltInherit + ", #example"))
+	// Output: hx-disabled-elt='inherit, #example'
+}
+
+func ExampleHX_Swap_textContent() {
+	fmt.Println(hx.Swap(swap.TextContent))
+	// Output: hx-swap='textContent'
+}

@@ -41,7 +41,7 @@ func Trigger[T any](hx htmx.HX[T], event string) T {
 	return hx.Attr(htmx.Trigger, prefixedEvent)
 }
 
-// Close
+// Close closes the EventSource when the named message is received. Requires the htmx 2.x extension.
 func Close[T any](hx htmx.HX[T], messageName string) T {
 	return hx.Attr("sse-close", messageName)
 }

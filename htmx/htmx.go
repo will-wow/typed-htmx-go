@@ -673,7 +673,10 @@ const DisabledEltClosest DisabledEltModifier = "closest" // find the closest anc
 // A DisabledEltSelector is a CSS selector, or a non-standard selector for the [HX.DisabledElt()] attribute.
 type DisabledEltSelector string
 
-const DisabledEltThis DisabledEltSelector = "this" // indicates that this element should disable itself during the request.
+const (
+	DisabledEltThis    DisabledEltSelector = "this"    // indicates that this element should disable itself during the request.
+	DisabledEltInherit DisabledEltSelector = "inherit" // include the parent's value. Can be combined, as in "inherit, #example". Added in htmx 2.0.5.
+)
 
 // DisabledEltRelative allows you to narrow a CSS selector with the allowed relative modifier `closest`, and pass it to the [HX.DisabledElt] attribute.
 var DisabledEltRelative = util.MakeRelativeSelector[DisabledEltModifier, DisabledEltSelector]()
@@ -771,6 +774,29 @@ func (hx *HX[T]) Disinherit(attr ...Attribute) T {
 // [Attribute Inheritance]: https://htmx.org/docs/#inheritance
 func (hx *HX[T]) DisinheritAll() T {
 	return hx.attr(Disinherit, "*")
+}
+
+// Inherit enables inheritance of the given attributes when [hxconfig.Builder.DisableInheritance] is set. Added in htmx 2.0.
+//
+//	<div { hx.Target("#tab-container")... } { hx.Inherit(htmx.Target)... }>
+//		<a { hx.Boost(true)... } href="/tab1">Tab 1</a>
+//		<a { hx.Boost(true)... } href="/tab2">Tab 2</a>
+//	</div>
+//
+// HTMX Attribute: [hx-inherit]
+//
+// [hx-inherit]: https://htmx.org/attributes/hx-inherit/
+func (hx *HX[T]) Inherit(attr ...Attribute) T {
+	return hx.attr(Inherit, util.JoinStringLikes(attr, " "))
+}
+
+// InheritAll enables inheritance of all attributes when [hxconfig.Builder.DisableInheritance] is set. Added in htmx 2.0.
+//
+// HTMX Attribute: [hx-inherit]
+//
+// [hx-inherit]: https://htmx.org/attributes/hx-inherit/
+func (hx *HX[T]) InheritAll() T {
+	return hx.attr(Inherit, "*")
 }
 
 // An EncodingContentType is a valid encoding override for an [HX.Encoding()].
@@ -932,7 +958,10 @@ func (hx *HX[T]) HistoryElt() T {
 
 type IncludeSelector string
 
-const IncludeThis IncludeSelector = "this"
+const (
+	IncludeThis    IncludeSelector = "this"    // include the descendants of the element.
+	IncludeInherit IncludeSelector = "inherit" // include the parent's value. Can be combined, as in "inherit, #example". Added in htmx 2.0.5.
+)
 
 // IncludeRelative allows you to narrow a CSS selector with an allowed relative modifier like `next`, and pass it to the [HX.Include()] attribute.
 var IncludeRelative = util.MakeRelativeSelector[RelativeModifier, IncludeSelector]()
@@ -951,6 +980,8 @@ type IndicatorModifier string
 const IndicatorClosest IndicatorModifier = "closest"
 
 type IndicatorSelector string
+
+const IndicatorInherit IndicatorSelector = "inherit" // include the parent's value. Can be combined, as in "inherit, #example". Added in htmx 2.0.5.
 
 // IndicatorRelative allows you to narrow a CSS selector with an allowed relative modifier like `next`, and pass it to the [HX.Indicator()] attribute.
 var IndicatorRelative = util.MakeRelativeSelector[IndicatorModifier, IndicatorSelector]()
@@ -1369,6 +1400,7 @@ const (
 	HistoryElt  Attribute = "hx-history-elt"
 	Include     Attribute = "hx-include"
 	Indicator   Attribute = "hx-indicator"
+	Inherit     Attribute = "hx-inherit"
 	Params      Attribute = "hx-params"
 	Patch       Attribute = "hx-patch"
 	Preserve    Attribute = "hx-preserve"
