@@ -48,3 +48,34 @@ func ExampleHX_Config() {
 
 	// output: content='{"addedClass":"htmx-added","allowEval":true,"allowScriptTags":true,"attributesToSettle":["foo"],"defaultFocusScroll":false,"defaultSettleDelay":20,"defaultSwapDelay":0,"defaultSwapStyle":"innerHTML","disableSelector":"[hx-disable], [data-hx-disable]","getCacheBusterParam":false,"globalViewTransitions":false,"historyCacheSize":10,"historyEnabled":true,"ignoreTitle":false,"includeIndicatorStyles":true,"indicatorClass":"htmx-indicator","inlineScriptNonce":"nonce","methodsThatUseUrlParams":["get"],"refreshOnHistoryMiss":false,"requestClass":"htmx-request","scrollBehavior":"smooth","scrollIntoViewOnBoost":true,"selfRequestsOnly":false,"settlingClass":"htmx-settling","swappingClass":"htmx-swapping","timeout":1000,"triggerSpecsCache":"cacheObject","useTemplateFragments":false,"withCredentials":false,"wsBinaryType":"blob","wsReconnectDelay":"full-jitter"}'
 }
+
+func ExampleHX_Config_v2() {
+	config := hx.Config(hxconfig.New().
+		InlineStyleNonce("nonce").
+		ScrollBehavior(hxconfig.ScrollBehaviorInstant).
+		DisableInheritance(true).
+		AllowNestedOobSwaps(false).
+		HistoryRestoreAsHxRequest(false).
+		ReportValidityOfForms(true),
+	)
+
+	fmt.Println(config)
+
+	// output: content='{"allowNestedOobSwaps":false,"disableInheritance":true,"historyRestoreAsHxRequest":false,"inlineStyleNonce":"nonce","reportValidityOfForms":true,"scrollBehavior":"instant"}'
+}
+
+func ExampleHX_Config_responseHandling() {
+	//nolint:exhaustruct_v5
+	config := hx.Config(hxconfig.New().
+		ResponseHandling([]hxconfig.ResponseHandling{
+			{Code: "204", Swap: false},
+			{Code: "[23]..", Swap: true},
+			{Code: "422", Swap: true, Target: "#errors", SwapOverride: swap.OuterHTML},
+			{Code: "[45]..", Swap: false, Error: true},
+		}),
+	)
+
+	fmt.Println(config)
+
+	// output: content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true,"target":"#errors","swapOverride":"outerHTML"},{"code":"[45]..","swap":false,"error":true}]}'
+}
