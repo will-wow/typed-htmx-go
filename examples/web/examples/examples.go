@@ -17,7 +17,7 @@ func NewRoutes(gom bool) Routes {
 
 func (e Routes) NewIndexHandler(w http.ResponseWriter, r *http.Request) {
 	if e.gom {
-		exgom.Page().Render(w)
+		_ = exgom.Page().Render(w)
 	} else {
 		component := extempl.Page()
 		_ = component.Render(r.Context(), w)

@@ -1,18 +1,23 @@
-FROM --platform=$BUILDPLATFORM golang:alpine as builder
-WORKDIR /go/src/app
+# syntax=docker/dockerfile:1
+# Build from the repo root: docker build -f examples/Dockerfile .
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS builder
+WORKDIR /src
 
-RUN apk add git
+ENV GOWORK=off
 
 COPY go.mod go.sum ./
-RUN go mod download
+COPY examples/go.mod examples/go.sum ./examples/
+RUN cd examples && go mod download
 
-COPY . .
+COPY htmx ./htmx
+COPY examples ./examples
 
 ARG TARGETOS TARGETARCH
-# Static build required so that we can safely copy the binary over.
-RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -o ./bin/server -ldflags '-extldflags "-static"' ./cmd/server/main.go
+RUN cd examples && CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
+    go build -trimpath -ldflags="-s -w" -o /server ./cmd/server
 
 FROM scratch
-COPY --from=builder /go/src/app/bin/server /server
+COPY --from=builder /server /server
+USER 65532:65532
 EXPOSE 8080
 ENTRYPOINT ["/server"]

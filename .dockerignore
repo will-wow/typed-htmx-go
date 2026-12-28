@@ -1,0 +1,9 @@
+.git
+.claude
+.github
+.task
+.vercel
+.vscode
+**/node_modules
+**/bin
+coverage

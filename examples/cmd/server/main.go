@@ -12,7 +12,7 @@ import (
 func main() {
 	handler := web.NewHttpHandler()
 
-	//nolint:exhaustruct
+	//nolint:exhaustruct_v5
 	server := &http.Server{
 		Addr:         ":8080",
 		Handler:      handler,

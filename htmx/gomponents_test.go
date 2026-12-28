@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	g "github.com/maragudk/gomponents"
-	. "github.com/maragudk/gomponents/html"
+	g "maragu.dev/gomponents"
+	. "maragu.dev/gomponents/html"
 
 	"github.com/will-wow/typed-htmx-go/htmx"
 	"github.com/will-wow/typed-htmx-go/htmx/swap"
@@ -25,7 +25,7 @@ func BenchmarkBoost(b *testing.B) {
 func ExampleNewGomponents() {
 	hx := htmx.NewGomponents()
 
-	component := FormEl(
+	component := Form(
 		hx.Boost(true),
 		hx.Post("/submit"),
 		hx.Swap(swap.OuterHTML),
